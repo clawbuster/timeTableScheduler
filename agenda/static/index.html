@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5c2039">
+  <title>StudentAgenda · Weekly planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap top-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span>StudentAgenda</div>
+    <span id="zone" class="zone"></span>
+  </div></header>
+  <main class="wrap">
+    <section class="heading" aria-label="Planner controls">
+      <div><h1>Weekly planner</h1><p id="calendar-name" class="calendar-name">Loading calendar…</p></div>
+      <div class="week-controls"><label for="week">Week of</label><div class="week-input">
+        <button id="previous" class="arrow" type="button" aria-label="Previous week">‹</button>
+        <input id="week" type="date" aria-label="Week containing this date">
+        <button id="next" class="arrow" type="button" aria-label="Next week">›</button>
+      </div></div>
+    </section>
+    <p id="week-change" role="status" class="week-hint" hidden></p>
+    <p id="global-error" role="alert" class="error" hidden></p>
+    <div class="layout">
+      <section class="card composer" aria-label="Event planner">
+        <div id="editor">
+          <h2 id="editor-title">Add to your calendar</h2>
+          <div class="tabs" role="group" aria-label="Event entry method">
+            <button type="button" id="tab-upload" aria-pressed="true">Upload timetable</button>
+            <button type="button" id="tab-manual" aria-pressed="false">Manual event</button>
+          </div>
+          <form id="upload-form">
+            <div class="dropzone" id="dropzone">
+              <div class="upload-icon" aria-hidden="true"><span>↑</span></div>
+              <strong id="file-label">Drop your timetable here</strong>
+              <span id="file-info" class="muted">PDF, PNG, JPG or WebP up to 24 MiB</span>
+              <button id="browse" class="outline" type="button">Choose a file</button>
+              <input id="file" type="file" accept=".pdf,.png,.jpeg,.jpg,.webp" hidden>
+            </div>
+            <div class="actions"><button class="primary" id="review-file" type="submit" disabled>Review timetable</button><button type="button" class="text-btn" id="sample">Use sample timetable</button></div>
+          </form>
+          <form id="event-form" hidden>
+            <p id="move-source" class="source-note" hidden></p>
+            <label>Event title<input name="title" required maxlength="512" placeholder="e.g. Study group" autocomplete="off"></label>
+            <label>Location <span class="optional">(optional)</span><input name="location" maxlength="1024" placeholder="Room or meeting place" autocomplete="off"></label>
+            <div class="form-grid"><label>Date<input type="date" name="date" required></label><label>Start time<input type="time" name="start" required></label><label>End time<input type="time" name="end" required></label></div>
+            <label class="check-label"><input type="checkbox" id="overnight"> Ends on another date</label>
+            <label id="end-day-field" hidden>End date<input type="date" name="endDate"></label>
+            <div class="actions"><button type="submit" class="primary" id="review-event">Check availability</button><button type="button" class="text-btn" id="cancel-move" hidden>Cancel move</button></div>
+          </form>
+        </div>
+        <section id="checker" aria-labelledby="checker-title" hidden>
+          <button type="button" class="back" id="to-entry">‹ Back to entry</button>
+          <div class="row-head">
+            <h2 id="checker-title">Check timetable</h2>
+            <button type="button" class="outline small" id="view-image" hidden>View image</button>
+          </div>
+          <p id="check-help" class="muted"></p>
+          <p id="check-issues" class="source-note" hidden></p>
+          <div id="page-notes"></div>
+          <div id="drafts"></div>
+          <button type="button" class="text-btn" id="add-missing">+ Add missing event</button>
+          <div class="check-actions">
+            <div><strong id="included-count" aria-live="polite"></strong><p class="muted">Nothing saved yet</p></div>
+            <button type="button" class="primary" id="check-rows">Check selected events</button>
+          </div>
+        </section>
+        <section id="review" aria-labelledby="review-title" hidden>
+          <button type="button" class="back" id="back">‹ Back to entry</button>
+          <div class="row-head"><h2 id="review-title" tabindex="-1">Review events</h2>
+          <button type="button" class="outline small" id="edit-drafts" hidden>Edit extracted events</button></div>
+          <p class="muted" id="review-count"></p><div id="notes"></div><div id="rows"></div>
+          <details id="activity" hidden><summary>Agent activity</summary><ul id="trace"></ul></details>
+          <div class="actions"><button type="button" class="primary" id="apply" disabled>Add to calendar</button><button type="button" class="text-btn" id="discard">Discard review</button></div>
+        </section>
+        <section id="outcome" aria-labelledby="outcome-title" hidden>
+          <h2 id="outcome-title" tabindex="-1">Calendar results</h2><div id="receipts"></div>
+          <div class="actions"><button type="button" class="primary" id="another">Add another event</button><button type="button" class="text-btn" id="recheck">Review again</button></div>
+        </section>
+        <p id="local-error" class="error" role="alert" hidden></p><p id="progress" class="progress" role="status" aria-live="polite" hidden></p>
+      </section>
+      <aside class="rail" aria-label="Reference and calendar">
+        <section class="card source-preview" id="source-preview" hidden>
+          <h2>Source image</h2>
+          <button id="enlarge" type="button" aria-label="Enlarge the uploaded timetable">
+            <img id="thumbnail" alt="Uploaded timetable">
+          </button>
+          <p class="muted">Click the image to enlarge it.</p>
+        </section>
+        <section class="card agenda" aria-labelledby="agenda-title">
+          <div class="agenda-heading">
+            <h2 id="agenda-title">This week</h2>
+            <div class="week-tools">
+              <button id="refresh" type="button" class="outline small">Refresh</button>
+              <button id="fresh-start" type="button" class="outline small" disabled>Fresh start</button>
+            </div>
+          </div>
+          <p id="week-range" class="muted"></p>
+          <div id="week-events"></div>
+        </section>
+      </aside>
+    </div>
+    <dialog id="image-dialog" aria-labelledby="source-title">
+      <div class="row-head"><h2 id="source-title">Source image</h2>
+        <div class="week-tools"><button class="outline small" type="button" id="zoom">Zoom in</button>
+        <button class="outline small" type="button" id="close-image" autofocus>Close</button></div>
+      </div>
+      <div class="pan"><img id="full-image" alt="Full timetable for checking days and time boundaries"></div>
+    </dialog>
+    <dialog id="fresh-dialog" aria-labelledby="fresh-title">
+      <h2 id="fresh-title">Fresh start</h2>
+      <p id="fresh-calendar" class="muted"></p>
+      <div id="fresh-summary">
+        <p class="detail">Remove timetable imports and manual entries created in StudentAgenda. Other calendar entries, invitations and recurring series stay in place.</p>
+        <fieldset id="fresh-scope">
+          <legend>Events starting in</legend>
+          <label class="choice"><input type="radio" name="scope" value="week" checked><span id="scope-week"></span></label>
+          <label class="choice"><input type="radio" name="scope" value="all">All dates on this calendar</label>
+        </fieldset>
+      </div>
+      <p id="fresh-status" role="status"></p>
+      <div id="fresh-list" tabindex="0" aria-label="StudentAgenda events"></div>
+      <p id="fresh-legacy" class="muted">Earlier bookings appear if their original title and times still match the import ID. Older moved or renamed events may be missing.</p>
+      <p id="fresh-warning" class="detail" hidden>Check the list before deleting. StudentAgenda cannot undo this action.</p>
+      <p id="fresh-error" role="alert" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" class="outline" id="fresh-cancel" autofocus>Cancel</button>
+        <button type="button" class="primary danger" id="fresh-delete" disabled>Delete events</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

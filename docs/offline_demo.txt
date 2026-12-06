@@ -1,0 +1,101 @@
+OFFLINE REPLAY · fixed model replies, real SDK handoffs, temporary SQLite calendar.
+Run evaluate and import with your own credentials for live vision and Google evidence.
+
+Agent activity
+  Timetable reader · 5 validated row(s) from timetable.pdf
+  Availability agent · inspect_conflicts()
+  Availability agent → Calendar agent
+  Calendar agent · calendar_action()
+
+Review · SQLite demo · Europe/Brussels
+  1. [READY] Machine Learning · Mon 07 Dec 2026 09:00–11:00 · B.101
+     Source: p1 row 1 · Machine Learning
+  2. [READY] Industrial AI Lab · Tue 08 Dec 2026 18:00–20:00 · Lab B.204
+     Source: p1 row 2 · Industrial AI Lab
+  3. [READY] Soccer practice · Wed 09 Dec 2026 18:30–19:30 · Sports hall
+     Source: p1 row 3 · Soccer practice
+  4. [READY] Project clinic · Thu 10 Dec 2026 14:00–15:00 · B.105
+     Source: p2 row 1 · Project clinic
+  5. [READY] Study group · Fri 11 Dec 2026 10:00–11:00 · Library
+     Source: p2 row 2 · Study group
+Create on SQLite demo: type all for READY rows, or selected numbers [Enter to cancel]: all [scripted demo choice]
+
+Agent activity
+  Calendar agent · calendar_action()
+
+Calendar receipts
+  [CREATED] Machine Learning · Mon 07 Dec 2026 09:00–11:00
+    ID 4c31d07335685a73a4aad57e01eeaca1
+  [CREATED] Industrial AI Lab · Tue 08 Dec 2026 18:00–20:00
+    ID 474beb6fdd2457caa7bb15ccea59ea79
+  [CREATED] Soccer practice · Wed 09 Dec 2026 18:30–19:30
+    ID 5c20bb7ede4b53f9adb9125435816fda
+  [CREATED] Project clinic · Thu 10 Dec 2026 14:00–15:00
+    ID bbef3b5014915f29a5884ee9c8c25a97
+  [CREATED] Study group · Fri 11 Dec 2026 10:00–11:00
+    ID a6b535e56c645e2697239060b37c0f32
+
+Student: Move soccer practice from Wednesday to Tuesday.
+
+Agent activity
+  Change agent → Availability agent
+  Availability agent · inspect_conflicts()
+  Availability agent → Resolution agent
+  Resolution agent · find_free_times()
+  Resolution agent → Calendar agent
+  Calendar agent · calendar_action()
+
+Review · SQLite demo · Europe/Brussels
+  1. [CONFLICT] Soccer practice · Tue 08 Dec 2026 18:30–19:30 · Sports hall
+     Source: original Wed 09 Dec 2026 18:30–19:30
+     Overlaps: Industrial AI Lab (Tue 08 Dec 2026 18:00–20:00)
+     Option 1: Tue 08 Dec 2026 20:00–21:00
+     Option 2: Tue 08 Dec 2026 17:00–18:00
+     Option 3: Tue 08 Dec 2026 20:15–21:15
+Choose an option [Enter to cancel]: 1 [scripted demo choice]
+
+Move Soccer practice on SQLite demo
+  From Wed 09 Dec 2026 18:30–19:30
+  To   Tue 08 Dec 2026 20:00–21:00
+Apply this move? [y/N]: yes [scripted demo choice]
+
+Agent activity
+  Calendar agent · calendar_action()
+
+Calendar receipts
+  [MOVED] Soccer practice · Tue 08 Dec 2026 20:00–21:00
+    ID 5c20bb7ede4b53f9adb9125435816fda
+
+Agent activity
+  Timetable reader · 5 validated row(s) from timetable.png
+  Availability agent · inspect_conflicts()
+  Availability agent → Calendar agent
+  Calendar agent · calendar_action()
+
+Review · SQLite demo · Europe/Brussels
+  1. [DUPLICATE] Machine Learning · Mon 07 Dec 2026 09:00–11:00 · B.101
+     Source: p1 row 1 · Machine Learning
+     Details: Previously imported; currently Mon 07 Dec 2026 09:00–11:00.
+  2. [DUPLICATE] Industrial AI Lab · Tue 08 Dec 2026 18:00–20:00 · Lab B.204
+     Source: p1 row 2 · Industrial AI Lab
+     Details: Previously imported; currently Tue 08 Dec 2026 18:00–20:00.
+  3. [DUPLICATE] Soccer practice · Wed 09 Dec 2026 18:30–19:30 · Sports hall
+     Source: p1 row 3 · Soccer practice
+     Details: Previously imported; currently Tue 08 Dec 2026 20:00–21:00.
+  4. [DUPLICATE] Project clinic · Thu 10 Dec 2026 14:00–15:00 · B.105
+     Source: p1 row 4 · Project clinic
+     Details: Previously imported; currently Thu 10 Dec 2026 14:00–15:00.
+  5. [DUPLICATE] Study group · Fri 11 Dec 2026 10:00–11:00 · Library
+     Source: p1 row 5 · Study group
+     Details: Previously imported; currently Fri 11 Dec 2026 10:00–11:00.
+
+Preview finished. Calendar writes: 0.
+
+Week of 2026-12-07 · SQLite demo · Europe/Brussels
+  Machine Learning · Mon 07 Dec 2026 09:00–11:00 · B.101 · ID 4c31d07335685a73a4aad57e01eeaca1
+  Industrial AI Lab · Tue 08 Dec 2026 18:00–20:00 · Lab B.204 · ID 474beb6fdd2457caa7bb15ccea59ea79
+  Soccer practice · Tue 08 Dec 2026 20:00–21:00 · Sports hall · ID 5c20bb7ede4b53f9adb9125435816fda
+  Project clinic · Thu 10 Dec 2026 14:00–15:00 · B.105 · ID bbef3b5014915f29a5884ee9c8c25a97
+  Study group · Fri 11 Dec 2026 10:00–11:00 · Library · ID a6b535e56c645e2697239060b37c0f32
+
+PASS · five events, a named conflict, a same-ID move, and five duplicates recognised.

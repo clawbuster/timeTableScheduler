@@ -1,0 +1,42 @@
+[
+  {
+    "date_iso": "2026-12-07",
+    "weekday": "Monday",
+    "start_time": "09:00",
+    "end_time": "11:00",
+    "title": "Machine Learning",
+    "location": "B.101"
+  },
+  {
+    "date_iso": "2026-12-08",
+    "weekday": "Tuesday",
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "title": "Industrial AI Lab",
+    "location": "Lab B.204"
+  },
+  {
+    "date_iso": "2026-12-09",
+    "weekday": "Wednesday",
+    "start_time": "18:30",
+    "end_time": "19:30",
+    "title": "Soccer practice",
+    "location": "Sports hall"
+  },
+  {
+    "date_iso": "2026-12-10",
+    "weekday": "Thursday",
+    "start_time": "14:00",
+    "end_time": "15:00",
+    "title": "Project clinic",
+    "location": "B.105"
+  },
+  {
+    "date_iso": "2026-12-11",
+    "weekday": "Friday",
+    "start_time": "10:00",
+    "end_time": "11:00",
+    "title": "Study group",
+    "location": "Library"
+  }
+]
